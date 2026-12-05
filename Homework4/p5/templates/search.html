@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>Search Results for "{{ search_text }}":</h1>
+    {% with empty_message = 'No matching comments.' %}
+      {% include "_comments_table.html" %}
+    {% endwith %}
+  </section>
+
+  {% include "_search_form.html" %}
+
+  <p><a class="back-link" href="{{ url_for('index') }}">Back to the main page</a></p>
+{% endblock %}

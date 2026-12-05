@@ -1,0 +1,33 @@
+{# Table of comments: author and date on the left, comment on the right. #}
+{% if comments %}
+  <table class="comments">
+    <thead>
+      <tr>
+        <th>Author / Date</th>
+        <th>Comment</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in comments %}
+        <tr>
+          <td class="meta">
+            <div class="author">{{ c.author }}</div>
+            <div class="date">{{ c.datetime }}</div>
+          </td>
+          <td>
+            <div class="comment-text">{{ c.text }}</div>
+            {% if c.hashtags %}
+              <div class="hashtags">
+                {% for tag in c.hashtags.split(',') %}
+                  <span class="tag tag-{{ tag | tag_color }}">{{ tag }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="empty">{{ empty_message | default('No comments yet.') }}</p>
+{% endif %}

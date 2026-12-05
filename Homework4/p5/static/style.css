@@ -1,0 +1,181 @@
+/* Comment Board styles - COP 4045 Homework 4, Problem 5 (Justice Walcott). */
+
+:root {
+  --bg: #f3f5f9;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7785;
+  --border: #e1e6ee;
+  --primary: #98002e;        /* Heat red */
+  --primary-dark: #6f0021;
+  --header-bg: #1b1d24;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(20, 30, 50, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue",
+               Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--header-bg);
+  color: #fff;
+  border-bottom: 4px solid var(--primary);
+}
+.site-header .inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.brand {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.brand span { color: #f9a01b; }   /* Heat yellow-orange */
+.site-header nav a {
+  color: #d5d9e0;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.site-header nav a:hover { color: #fff; }
+
+/* ---------- Layout ---------- */
+main {
+  max-width: 880px;
+  margin: 1.75rem auto;
+  padding: 0 1.25rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+h1, h2 { line-height: 1.25; margin: 0 0 1rem; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.25rem; color: var(--primary-dark); }
+
+/* ---------- Forms ---------- */
+.form-row {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  align-items: start;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.form-row label {
+  font-weight: 600;
+  padding-top: 0.45rem;
+}
+input[type=text], textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  color: inherit;
+  border: 1px solid #c9d1dc;
+  border-radius: 8px;
+  background: #fbfcfe;
+}
+textarea { resize: vertical; min-height: 6rem; }
+input[type=text]:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(152, 0, 46, 0.15);
+  background: #fff;
+}
+.form-actions { margin-left: 10.75rem; }
+
+input[type=submit] {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+input[type=submit]:hover { background: var(--primary-dark); }
+
+/* ---------- Comments table ---------- */
+table.comments {
+  width: 100%;
+  border-collapse: collapse;
+}
+table.comments th {
+  text-align: left;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  border-bottom: 2px solid var(--border);
+  padding: 0.5rem 0.75rem;
+}
+table.comments td {
+  vertical-align: top;
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+table.comments tr:last-child td { border-bottom: none; }
+table.comments tbody tr:hover { background: #f8f9fc; }
+td.meta { width: 12rem; }
+.author { font-weight: 700; }
+.date { color: var(--muted); font-size: 0.85rem; }
+.comment-text { margin-bottom: 0.4rem; white-space: pre-wrap; }
+.empty { color: var(--muted); font-style: italic; margin: 0; }
+
+/* ---------- Hashtags ---------- */
+.hashtags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.tag-0 { background: #fde2e7; color: #98002e; }
+.tag-1 { background: #fff0d6; color: #a35a00; }
+.tag-2 { background: #dcecff; color: #1a5fb4; }
+.tag-3 { background: #dcf5e6; color: #18794e; }
+.tag-4 { background: #ece4ff; color: #5b3cc4; }
+.tag-5 { background: #d9f3f6; color: #0b6b7a; }
+
+/* ---------- Links and footer ---------- */
+a { color: var(--primary); }
+.back-link { font-weight: 600; }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 1rem 1.25rem 2rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; gap: 0.3rem; }
+  .form-row label { padding-top: 0; }
+  .form-actions { margin-left: 0; }
+  td.meta { width: 7.5rem; }
+  .card { padding: 1.1rem; }
+}
