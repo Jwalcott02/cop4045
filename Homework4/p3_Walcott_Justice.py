@@ -18,8 +18,15 @@ DEFAULT_FILE = "florida-keys-800-480.jpg"
 
 
 def image_load(filename):
-    """Loads an image file into an ndarray."""
-    return plt.imread(filename)
+    """Loads an image file into an ndarray with shape (h, w, 3), dtype uint8.
+
+    PNG files are read by matplotlib as floats in 0..1 and may have a 4th
+    (alpha) channel, so they are converted to uint8 RGB.
+    """
+    img = plt.imread(filename)
+    if img.dtype != np.uint8:
+        img = (img * 255).astype(np.uint8)
+    return img[:, :, :3]
 
 
 def convert_bw(img):
@@ -67,7 +74,7 @@ def main():
 
     fig = plt.figure()
     # create image plot and indicate this is animated. Start with an image.
-    im = plt.imshow(image_load(file), interpolation='none', animated=True)
+    im = plt.imshow(image_load(file), interpolation='none')
     imggen = image_gen(file, steps=30)
 
     # updatefig is called for each frame, each update interval:
